@@ -97,6 +97,37 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
+            btnCreate.setOnClickListener {
+                val title = edtTitle.text.toString()
+                val date = edtDate.text.toString()
+                val time = edtTime.text.toString()
+
+                if (title.isBlank() || date.isBlank() || time.isBlank()) {
+                    Toast.makeText(this, "Title, Date, Time wajib diisi", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+
+                val body = mapOf(
+                    "title" to title,
+                    "date" to date,
+                    "time" to time,
+                    "location" to edtLocation.text.toString(),
+                    "description" to edtDescription.text.toString(),
+                    "capacity" to edtCapacity.text.toString().toIntOrNull(),
+                    "status" to edtStatus.text.toString()
+                )
+
+                lifecycleScope.launch {
+                    try {
+                        val response = withContext(Dispatchers.IO) {
+                            api.createEvent(body)
+                        }
+                        txtResult.text = "CREATE RESULT:\n$response"
+                    } catch (e: Exception) {
+                        txtResult.text = "ERROR CREATE:\n${e.message}"
+                    }
+                }
+            }
 
 
         } catch (e: Exception) {
