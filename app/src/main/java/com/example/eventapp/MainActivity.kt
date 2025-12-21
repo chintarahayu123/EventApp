@@ -1,138 +1,80 @@
 package com.example.eventapp
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.Dispatchers
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.eventapp.databinding.ActivityMainBinding
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
 
-    // pakai ApiClient yang sudah kamu buat
-    private val api by lazy { ApiClient.apiService }
+    private lateinit var b: ActivityMainBinding
+    private lateinit var repo: EventRepository
+    private lateinit var adapter: EventAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        b = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(b.root)
 
-        try {
-            setContentView(R.layout.activity_main)
+        val db = AppDatabase.get(this)
+        repo = EventRepository(db.eventDao())
 
-            // ------- Ambil view dari layout -------
-            val edtTitle = findViewById<EditText>(R.id.edtTitle)
-            val edtDate = findViewById<EditText>(R.id.edtDate)
-            val edtTime = findViewById<EditText>(R.id.edtTime)
-            val edtLocation = findViewById<EditText>(R.id.edtLocation)
-            val edtDescription = findViewById<EditText>(R.id.edtDescription)
-            val edtCapacity = findViewById<EditText>(R.id.edtCapacity)
-            val edtStatus = findViewById<EditText>(R.id.edtStatus)
+        adapter = EventAdapter { e -> openDetail(e) }
 
-            val edtId = findViewById<EditText>(R.id.edtId)
-            val edtSearchDate = findViewById<EditText>(R.id.edtSearchDate)
+        b.recyclerView.layoutManager = LinearLayoutManager(this)
+        b.recyclerView.adapter = adapter
 
-            val btnCreate = findViewById<Button>(R.id.btnCreate)
-            val btnGetById = findViewById<Button>(R.id.btnGetById)
-            val btnGetByDate = findViewById<Button>(R.id.btnGetByDate)
+        b.btnLoad.setOnClickListener { loadByDate() }
 
-            val txtResult = findViewById<TextView>(R.id.txtResult)
-
-            // ============= 1. CREATE EVENT ============
-            btnCreate.setOnClickListener {
-                val body = mapOf(
-                    "title" to edtTitle.text.toString(),
-                    "date" to edtDate.text.toString(),
-                    "time" to edtTime.text.toString(),
-                    "location" to edtLocation.text.toString(),
-                    "description" to edtDescription.text.toString(),
-                    "capacity" to edtCapacity.text.toString().toIntOrNull(),
-                    "status" to edtStatus.text.toString()
-                )
-
-                lifecycleScope.launch {
-                    try {
-                        val response = withContext(Dispatchers.IO) {
-                            api.createEvent(body)
-                        }
-                        txtResult.text = "CREATE RESULT:\n$response"
-                    } catch (e: Exception) {
-                        txtResult.text = "ERROR CREATE:\n${e.message}"
-                    }
-                }
-            }
-
-            // ============= 2. GET EVENT BY ID ============
-            btnGetById.setOnClickListener {
-                val id = edtId.text.toString().toIntOrNull()
-                if (id == null) {
-                    Toast.makeText(this, "Masukkan ID yang benar", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-
-                lifecycleScope.launch {
-                    try {
-                        val response = withContext(Dispatchers.IO) {
-                            api.getEventById(id)
-                        }
-                        txtResult.text = "GET BY ID RESULT:\n$response"
-                    } catch (e: Exception) {
-                        txtResult.text = "ERROR GET BY ID:\n${e.message}"
-                    }
-                }
-            }
-
-            // ============= 3. GET EVENTS BY DATE ============
-            btnGetByDate.setOnClickListener {
-                val date = edtSearchDate.text.toString()
-
-                lifecycleScope.launch {
-                    try {
-                        // PANGGIL API DENGAN 1 PARAMETER SAJA
-                        val response = withContext(Dispatchers.IO) {
-                            api.getEventsByDate(date)
-                        }
-                        txtResult.text = "GET BY DATE RESULT:\n$response"
-                    } catch (e: Exception) {
-                        txtResult.text = "ERROR GET BY DATE:\n${e.message}"
-                    }
-                }
-            }
-            btnCreate.setOnClickListener {
-                val title = edtTitle.text.toString()
-                val date = edtDate.text.toString()
-                val time = edtTime.text.toString()
-
-                if (title.isBlank() || date.isBlank() || time.isBlank()) {
-                    Toast.makeText(this, "Title, Date, Time wajib diisi", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-
-                val body = mapOf(
-                    "title" to title,
-                    "date" to date,
-                    "time" to time,
-                    "location" to edtLocation.text.toString(),
-                    "description" to edtDescription.text.toString(),
-                    "capacity" to edtCapacity.text.toString().toIntOrNull(),
-                    "status" to edtStatus.text.toString()
-                )
-
-                lifecycleScope.launch {
-                    try {
-                        val response = withContext(Dispatchers.IO) {
-                            api.createEvent(body)
-                        }
-                        txtResult.text = "CREATE RESULT:\n$response"
-                    } catch (e: Exception) {
-                        txtResult.text = "ERROR CREATE:\n${e.message}"
-                    }
-                }
-            }
-
-
-        } catch (e: Exception) {
-            // Kalau masih ada masalah di onCreate, JANGAN crash, tampilkan toast saja
-            Toast.makeText(this, "Init error: ${e.message}", Toast.LENGTH_LONG).show()
+        b.fabAdd.setOnClickListener {
+            openForm(null)
         }
+
+        // awal: kosong
+        adapter.submit(emptyList())
+        b.txtStatus.text = "Masukkan tanggal lalu klik LOAD EVENT"
+    }
+
+    private fun loadByDate() {
+        val date = b.edtDate.text?.toString()?.trim().orEmpty()
+        if (date.isBlank()) {
+            b.txtStatus.text = "Tanggal harus diisi (YYYY-MM-DD)"
+            adapter.submit(emptyList())
+            return
+        }
+
+        lifecycleScope.launch {
+            val list = repo.getByDate(date)
+            adapter.submit(list)
+            b.txtStatus.text = if (list.isEmpty()) "Tidak ada event di tanggal itu." else "Ditemukan ${list.size} event."
+        }
+    }
+
+    private fun openForm(edit: Event?) {
+        val sheet = EventFormBottomSheet()
+        sheet.repo = repo
+        sheet.editEvent = edit
+        sheet.onSaved = {
+            // refresh sesuai tanggal input sekarang
+            loadByDate()
+        }
+        sheet.show(supportFragmentManager, "EventFormBottomSheet")
+    }
+
+    private fun openDetail(e: Event) {
+        val sheet = EventDetailBottomSheet()
+        sheet.repo = repo
+        sheet.event = e
+
+        sheet.onEdit = { editEvent ->
+            openForm(editEvent)
+        }
+        sheet.onDeleted = {
+            loadByDate()
+        }
+
+        sheet.show(supportFragmentManager, "EventDetailBottomSheet")
     }
 }

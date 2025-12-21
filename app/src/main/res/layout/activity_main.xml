@@ -1,166 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#FAFAFA">
+    android:layout_height="match_parent">
 
     <LinearLayout
-        android:orientation="vertical"
-        android:padding="16dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <!-- HEADER -->
         <TextView
-            android:layout_width="wrap_content"
+            android:id="@+id/tvTitleApp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="The Event"
-            android:textSize="26sp"
+            android:text="EventApp"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:paddingBottom="4dp" />
+            android:gravity="center"
+            android:paddingBottom="12dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Simple Event Management"
-            android:textSize="14sp"
-            android:textColor="#666666"
-            android:paddingBottom="16dp" />
+            android:text="Cari Event"
+            android:textStyle="bold" />
 
-        <!-- CREATE EVENT -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Tanggal (YYYY-MM-DD)" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLoad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LOAD EVENT"
+            android:layout_marginTop="10dp" />
+
         <TextView
-            android:text="Create Event"
-            android:textSize="18sp"
+            android:id="@+id/txtStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Status"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Daftar Event"
             android:textStyle="bold"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingBottom="8dp" />
+            android:layout_marginTop="16dp" />
 
-        <EditText
-            android:id="@+id/edtTitle"
-            android:hint="Title"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp" />
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="8dp" />
 
-        <EditText
-            android:id="@+id/edtDate"
-            android:hint="Date (YYYY-MM-DD)"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/edtTime"
-            android:hint="Time (HH:MM:SS)"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/edtLocation"
-            android:hint="Location"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/edtDescription"
-            android:hint="Description"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/edtCapacity"
-            android:hint="Capacity (optional)"
-            android:inputType="number"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/edtStatus"
-            android:hint="Status (upcoming/ongoing/completed)"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp" />
-
-        <Button
-            android:id="@+id/btnCreate"
-            android:text="CREATE EVENT"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <!-- Divider -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#DDDDDD"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp" />
-
-        <!-- GET BY ID -->
-        <TextView
-            android:text="Get Event by ID"
-            android:textStyle="bold"
-            android:textSize="18sp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingBottom="8dp" />
-
-        <EditText
-            android:id="@+id/edtId"
-            android:hint="Event ID"
-            android:inputType="number"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp" />
-
-        <Button
-            android:id="@+id/btnGetById"
-            android:text="GET BY ID"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <!-- Divider -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#DDDDDD"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp" />
-
-        <!-- GET BY DATE -->
-        <TextView
-            android:text="Get Events by Date"
-            android:textStyle="bold"
-            android:textSize="18sp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingBottom="8dp" />
-
-        <EditText
-            android:id="@+id/edtSearchDate"
-            android:hint="Date (YYYY-MM-DD)"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp" />
-
-        <Button
-            android:id="@+id/btnGetByDate"
-            android:text="GET BY DATE"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <!-- HASIL API -->
-        <TextView
-            android:id="@+id/txtResult"
-            android:text="Result will appear here"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:textColor="#333333" />
     </LinearLayout>
 
-</ScrollView>
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="18dp"
+        android:contentDescription="Tambah"
+        app:layout_anchorGravity="bottom|end"
+        app:srcCompat="@android:drawable/ic_input_add" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
