@@ -1,12 +1,15 @@
 package com.example.eventapp
 
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "events")
 data class Event(
-    val id: Int?,
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
     val title: String,
-    val date: String,
-    val time: String,
+    val date: String,     // YYYY-MM-DD
+    val time: String,     // HH:MM
     val location: String,
-    val description: String?,
-    val capacity: Int?,
-    val status: String
+    val status: String    // upcoming / done / etc
 )
