@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FAFAFA">
 
     <LinearLayout
         android:orientation="vertical"
@@ -9,116 +10,147 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
+        <!-- HEADER -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="The Event"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Simple Event Management"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:paddingBottom="16dp" />
+
         <!-- CREATE EVENT -->
         <TextView
             android:text="Create Event"
             android:textSize="18sp"
             android:textStyle="bold"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp" />
 
         <EditText
             android:id="@+id/edtTitle"
             android:hint="Title"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" />
 
         <EditText
             android:id="@+id/edtDate"
-            android:hint="YYYY-MM-DD"
+            android:hint="Date (YYYY-MM-DD)"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" />
 
         <EditText
             android:id="@+id/edtTime"
-            android:hint="HH:MM:SS"
+            android:hint="Time (HH:MM:SS)"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" />
 
         <EditText
             android:id="@+id/edtLocation"
             android:hint="Location"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" />
 
         <EditText
             android:id="@+id/edtDescription"
             android:hint="Description"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" />
 
         <EditText
             android:id="@+id/edtCapacity"
             android:hint="Capacity (optional)"
             android:inputType="number"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" />
 
         <EditText
             android:id="@+id/edtStatus"
             android:hint="Status (upcoming/ongoing/completed)"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" />
 
         <Button
             android:id="@+id/btnCreate"
-            android:text="Create Event"
-            android:layout_width="wrap_content"
+            android:text="CREATE EVENT"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
+        <!-- Divider -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#CCCCCC"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp" />
+            android:background="#DDDDDD"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp" />
 
-        <!-- GET EVENT BY ID -->
+        <!-- GET BY ID -->
         <TextView
             android:text="Get Event by ID"
             android:textStyle="bold"
             android:textSize="18sp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp" />
 
         <EditText
             android:id="@+id/edtId"
             android:hint="Event ID"
             android:inputType="number"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" />
 
         <Button
             android:id="@+id/btnGetById"
-            android:text="Get by ID"
-            android:layout_width="wrap_content"
+            android:text="GET BY ID"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
+        <!-- Divider -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#CCCCCC"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp" />
+            android:background="#DDDDDD"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp" />
 
-        <!-- GET EVENTS BY DATE -->
+        <!-- GET BY DATE -->
         <TextView
             android:text="Get Events by Date"
             android:textStyle="bold"
             android:textSize="18sp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp" />
 
         <EditText
             android:id="@+id/edtSearchDate"
-            android:hint="YYYY-MM-DD"
+            android:hint="Date (YYYY-MM-DD)"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" />
 
         <Button
             android:id="@+id/btnGetByDate"
-            android:text="Get by Date"
-            android:layout_width="wrap_content"
+            android:text="GET BY DATE"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
         <!-- HASIL API -->
@@ -127,7 +159,8 @@
             android:text="Result will appear here"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="16dp" />
+            android:paddingTop="20dp"
+            android:textColor="#333333" />
     </LinearLayout>
 
 </ScrollView>
