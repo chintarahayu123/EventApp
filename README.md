@@ -1,0 +1,13 @@
+Remidi terbaru ada di brach 215314131-komang-mas-chinta-rahayu
+
+Pada versi awal, tampilan antarmuka aplikasi EventApp masih bersifat sederhana dan belum sepenuhnya terstruktur. Halaman utama hanya menampilkan komponen dasar tanpa pemisahan yang jelas antara area pencarian, daftar event, dan aksi pengguna. Beberapa elemen UI masih menggunakan teks langsung (hardcoded text), jarak antar komponen belum konsisten, serta belum memanfaatkan komponen Material Design secara optimal. Selain itu, interaksi pengguna seperti penambahan, pengeditan, dan penghapusan event belum terintegrasi dengan baik dalam alur aplikasi, sehingga pengalaman pengguna masih kurang intuitif.
+Setelah dilakukan perbaikan, tampilan UI aplikasi EventApp menjadi lebih rapi, modern, dan terstruktur. Halaman utama kini menggunakan MaterialToolbar sebagai header aplikasi yang menampilkan judul aplikasi secara jelas. Fitur pencarian event berdasarkan tanggal disajikan menggunakan TextInputLayout dan TextInputEditText, sehingga lebih konsisten dengan standar Material Design. Tombol Load Event diletakkan secara strategis dan mudah dijangkau oleh pengguna. Daftar event ditampilkan menggunakan RecyclerView dengan desain item berbasis MaterialCardView, yang memuat informasi penting seperti judul, tanggal, waktu, lokasi, dan status event.
+Untuk meningkatkan interaksi pengguna, aplikasi kini menyediakan FloatingActionButton (FAB) yang berfungsi sebagai tombol utama untuk menambahkan event baru. Proses penambahan dan pengeditan event dilakukan melalui BottomSheetDialog, sehingga pengguna dapat melakukan input data tanpa berpindah halaman. Selain itu, detail event juga ditampilkan dalam BottomSheet terpisah yang menyediakan opsi edit dan delete, sehingga alur penggunaan menjadi lebih efisien dan intuitif.
+Perbaikan juga dilakukan sesuai masukan dosen, antara lain:
+Penggunaan Room Database sebagai penyimpanan lokal untuk menggantikan ketergantungan pada JSON atau server eksternal.
+Pemanfaatan ViewBinding untuk menghindari kesalahan referensi view dan meningkatkan keamanan kode.
+Penggunaan lifecycleScope dan Coroutine untuk memastikan proses database berjalan secara asynchronous dan tidak menghambat UI.
+Struktur package diperjelas (entity, dao, database, ui) sehingga kode lebih rapi dan mudah dipelihara.
+Penyesuaian desain UI agar mengikuti prinsip Material Design dan meningkatkan user experience.
+Secara keseluruhan, versi terbaru aplikasi EventApp telah mengalami peningkatan signifikan baik dari sisi tampilan antarmuka maupun fungsionalitas. UI menjadi lebih konsisten, interaktif, dan mudah digunakan, serta sudah memenuhi standar pengembangan aplikasi Android yang baik sesuai dengan arahan dan masukan dari dosen.
+
